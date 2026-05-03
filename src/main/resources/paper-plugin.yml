@@ -1,0 +1,16 @@
+name: GPHome
+description: $description
+prefix: GPHome
+version: '${version}'
+
+main: dev.hosea.gphome.GPHome
+api-version: '1.21.11'
+load: POSTWORLD
+
+authors: [ Hosea ]
+
+dependencies:
+  server:
+    GriefPrevention:
+      load: BEFORE
+      required: true
