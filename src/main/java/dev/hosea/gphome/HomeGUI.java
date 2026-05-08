@@ -4,7 +4,6 @@ import de.themoep.inventorygui.GuiElementGroup;
 import de.themoep.inventorygui.GuiPageElement;
 import de.themoep.inventorygui.InventoryGui;
 import de.themoep.inventorygui.StaticGuiElement;
-import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
@@ -67,7 +66,7 @@ class HomeGUI {
                 'p',
                 new ItemStack(Material.ARROW),
                 GuiPageElement.PageAction.PREVIOUS,
-                "Previous page (%prevpage%)"
+                "&fPrevious page (%prevpage%)"
             )
         );
     }
@@ -78,7 +77,7 @@ class HomeGUI {
                 'n',
                 new ItemStack(Material.ARROW),
                 GuiPageElement.PageAction.NEXT,
-                "Next page (%nextpage%)"
+                "&fNext page (%nextpage%)"
             )
         );
     }
@@ -92,20 +91,14 @@ class HomeGUI {
                 itemName,
                 "&bx = " + x,
                 "&bz = " + z,
+                "&bWorld = " + world.getName(),
                 "&r",
                 "&aClick to teleport"
         );
     }
 
     private boolean teleportPlayer(Player player, World world, int x, int z) {
-        int y = world.getHighestBlockYAt(x, z) + 1;
-        float yaw = player.getLocation().getYaw();
-        float pitch = player.getLocation().getPitch();
-
-        // + 0.5 to teleport to the block center
-        Location location = new Location(world, x + 0.5, y, z + 0.5, yaw, pitch);
-        player.teleportAsync(location);
-
+        Util.teleportPlayer(player, world, x, z);
         gui.close();
         return true;
     }
