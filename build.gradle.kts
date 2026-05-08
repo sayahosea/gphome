@@ -5,7 +5,7 @@ plugins {
 }
 
 tasks.shadowJar {
-    relocate("de.themoep.inventory", "dev.hosea.gphome.obliviate.inventory")
+    relocate("de.themoep.inventory", "dev.hosea.gphome.themoep.inventory")
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 }
 
