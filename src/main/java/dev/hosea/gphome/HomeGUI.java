@@ -71,8 +71,11 @@ public class HomeGUI {
         World world = Bukkit.getWorlds().getFirst();
 
         int y = world.getHighestBlockYAt(x, z) + 1;
+        float yaw = player.getLocation().getYaw();
+        float pitch = player.getLocation().getPitch();
 
-        Location location = new Location(world, x, y, z);
+        // + 0.5 to teleport to the block center
+        Location location = new Location(world, x + 0.5, y, z + 0.5, yaw, pitch);
         player.teleportAsync(location);
 
         gui.close();
