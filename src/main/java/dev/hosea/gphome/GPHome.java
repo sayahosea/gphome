@@ -6,7 +6,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 
 import static org.bukkit.Bukkit.getPluginManager;
 
-public final class GPHome extends JavaPlugin {
+final class GPHome extends JavaPlugin {
 
     public static GPHome instance;
     public static GriefPrevention GPInstance;

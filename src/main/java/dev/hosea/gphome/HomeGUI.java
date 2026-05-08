@@ -13,7 +13,7 @@ import org.jspecify.annotations.NonNull;
 
 import java.util.Vector;
 
-public class HomeGUI {
+class HomeGUI {
     Player player;
     Vector<LandCoordinate> coords;
     InventoryGui gui;

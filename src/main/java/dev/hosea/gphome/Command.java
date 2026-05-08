@@ -10,7 +10,7 @@ import me.ryanhamshire.GriefPrevention.PlayerData;
 
 import java.util.Vector;
 
-public class Command implements BasicCommand {
+class Command implements BasicCommand {
     @Override
     public void execute(@NonNull CommandSourceStack commandSourceStack, String @NonNull [] args) {
         if (!(commandSourceStack.getExecutor() instanceof Player player)) {

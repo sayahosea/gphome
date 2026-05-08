@@ -1,6 +1,6 @@
 package dev.hosea.gphome;
 
-public record LandCoordinate(
+record LandCoordinate(
         int x,
         int z
 ) {}
