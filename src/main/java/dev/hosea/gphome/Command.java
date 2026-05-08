@@ -3,6 +3,7 @@ package dev.hosea.gphome;
 import io.papermc.paper.command.brigadier.BasicCommand;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import me.ryanhamshire.GriefPrevention.Claim;
+import org.bukkit.World;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.jspecify.annotations.NonNull;
@@ -21,17 +22,18 @@ class Command implements BasicCommand {
         PlayerData data = GPHome.GPInstance.dataStore.getPlayerData(player.getUniqueId());
         Vector<Claim> claims = data.getClaims();
 
-        Vector<LandCoordinate> coords = new Vector<>();
+        Vector<ClaimLocation> claimLocations = new Vector<>();
 
         for (Claim claim : claims) {
+            World world = claim.getGreaterBoundaryCorner().getWorld();
             int x = claim.getGreaterBoundaryCorner().getBlockX();
             int z = claim.getGreaterBoundaryCorner().getBlockZ();
 
-            LandCoordinate coor = new LandCoordinate(x, z);
-            coords.add(coor);
+            ClaimLocation coor = new ClaimLocation(world, x, z);
+            claimLocations.add(coor);
         }
 
-        new HomeGUI(player, coords).open();
+        new HomeGUI(player, claimLocations).open();
     }
 
     @Override
